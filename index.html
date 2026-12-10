@@ -174,17 +174,54 @@ function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math
 function rng(seed){let x=seed||1;return()=>{x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff;};}
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 let current="Emma";
-function drawKamon(x,y,r,rand,ink){
-  ctx.save();ctx.translate(x,y);ctx.strokeStyle=ink;ctx.fillStyle=ink;
-  ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
-  const petals=3+Math.floor(rand()*4);
-  for(let i=0;i<petals;i++){
-    const a=i/petals*Math.PI*2;
-    ctx.beginPath();
-    ctx.ellipse(Math.cos(a)*r*0.48,Math.sin(a)*r*0.48,r*0.34,r*0.2,a,0,7);
-    ctx.fill();
+function drawKamon(x,y,r,rand,ink,kanji){
+  // same motif family as KamonMaker, scaled down
+  ctx.save();ctx.translate(x,y);
+  ctx.strokeStyle=ink;ctx.fillStyle=ink;
+  const motif=Math.floor(rand()*5);
+  const petals=[5,6,8,12][Math.floor(rand()*4)];
+  ctx.lineWidth=r*0.045;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
+  ctx.lineWidth=r*0.02;ctx.beginPath();ctx.arc(0,0,r*0.9,0,7);ctx.stroke();
+  if(motif===0){
+    for(let i=0;i<petals;i++){const a=i/petals*Math.PI*2;
+      ctx.save();ctx.translate(Math.cos(a)*r*0.74,Math.sin(a)*r*0.74);ctx.rotate(a+Math.PI/2);
+      ctx.beginPath();ctx.ellipse(0,0,r*0.1,r*0.17,0,0,7);ctx.fill();ctx.restore();}
+  }else if(motif===1){
+    const n=petals*3;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
+      ctx.beginPath();ctx.arc(Math.cos(a)*r*0.75,Math.sin(a)*r*0.75,i%3?r*0.035:r*0.06,0,7);ctx.fill();}
+  }else if(motif===2){
+    ctx.lineWidth=r*0.03;
+    for(let ring=0;ring<2;ring++){ctx.beginPath();
+      for(let t=0;t<=Math.PI*2;t+=0.05){
+        const rr=r*0.68+ring*r*0.13+Math.sin(t*petals)*r*0.05;
+        const px=Math.cos(t)*rr,py=Math.sin(t)*rr;
+        t===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}
+      ctx.closePath();ctx.stroke();}
+  }else if(motif===3){
+    ctx.lineWidth=r*0.04;
+    for(let i=0;i<petals;i++){const a=i/petals*Math.PI*2;
+      ctx.beginPath();ctx.moveTo(Math.cos(a)*r*0.6,Math.sin(a)*r*0.6);
+      ctx.lineTo(Math.cos(a)*r*0.85,Math.sin(a)*r*0.85);ctx.stroke();}
+  }else{
+    for(let i=0;i<petals;i++){const a=i/petals*Math.PI*2;
+      ctx.save();ctx.translate(Math.cos(a)*r*0.75,Math.sin(a)*r*0.75);ctx.rotate(a);
+      ctx.fillRect(-r*0.06,-r*0.06,r*0.12,r*0.12);ctx.restore();}
   }
-  ctx.beginPath();ctx.arc(0,0,r*0.16,0,7);ctx.fill();
+  ctx.lineWidth=r*0.025;ctx.beginPath();ctx.arc(0,0,r*0.55,0,7);ctx.stroke();
+  ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";
+  const chars=[...kanji].slice(0,4);
+  if(chars.length<=2){
+    ctx.font=(chars.length===1?r*0.68:r*0.52)+'px "Yuji Syuku",serif';
+    chars.forEach((ch,i)=>ctx.fillText(ch,0,(i-(chars.length-1)/2)*r*0.56));
+  }else{
+    ctx.font=r*0.4+'px "Yuji Syuku",serif';
+    chars.forEach((ch,i)=>{
+      const col=i%2,row=Math.floor(i/2);
+      const inRow=Math.min(2,chars.length-row*2);
+      ctx.fillText(ch,(col-(inRow-1)/2)*r*0.44,(row-(Math.ceil(chars.length/2)-1)/2)*r*0.44);
+    });
+  }
   ctx.restore();
 }
 function issue(name){
@@ -220,7 +257,7 @@ function issue(name){
   ctx.fillText(kanji,400,238);
   ctx.fillStyle="#7a6f5c";ctx.font="15px Georgia,serif";
   ctx.fillText(meanings,400,298);
-  drawKamon(120,400,52,rng(seed^0x9e37),"#2e4057");
+  drawKamon(120,400,56,rng(seed^0x9e37),"#2e4057",kanji);
   ctx.fillStyle="#2b2620";ctx.font='700 24px "Kaisei Tokumin",serif';
   ctx.fillText(title,400,366);
   ctx.fillStyle="#b83a2e";ctx.font='bold 19px Georgia,serif';

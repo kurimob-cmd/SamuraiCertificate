@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Samurai Name Certificate — your name, your crest, your title</title>
 <meta property="og:title" content="Samurai Name Certificate — your name, your crest, your title">
 <meta property="og:description" content="Enter your name and receive an official-looking samurai certificate: ateji kanji, family crest, warrior title and stroke fortune. Same name, same destiny. Free, shareable by URL.">
@@ -24,18 +24,24 @@ canvas{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 3
 input[type=text]{flex:1;font-size:18px;padding:13px;border-radius:10px;border:1px solid #57492f;background:#33291b;color:#f4e9d8;font-family:inherit}
 button{font-family:inherit;font-weight:bold;background:#b83a2e;color:#fff;border:0;border-radius:10px;padding:13px 18px;cursor:pointer;font-size:15px}
 button.sub2{background:#57492f}
-#shareUrl{width:100%;margin-top:10px;background:#33291b;color:#b3a284;border:1px solid #57492f;border-radius:6px;padding:8px;font-size:11px;font-family:monospace}
-#msg{min-height:18px;font-size:12px;color:#e0b458;margin-top:6px;text-align:center}
-footer{font-size:11px;color:#8a7a5c;margin-top:14px;text-align:center}
+#shareUrl{width:100%;margin-top:10px;background:#33291b;color:#b3a284;border:1px solid #57492f;border-radius:6px;padding:8px;font-size:12.5px;font-family:monospace}
+#msg{min-height:18px;font-size:12.5px;color:#e0b458;margin-top:6px;text-align:center}
+footer{font-size:12.5px;color:#b3a284;margin-top:14px;text-align:center}
+
+:focus-visible{outline:3px solid #e0b458;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#shareUrl{min-height:44px}
 </style>
 </head>
 <body>
 <h1>⚔️ SAMURAI NAME CERTIFICATE</h1>
 <div class="sub">Your name becomes kanji, a crest and a warrior title. Same name, same destiny.</div>
 <div class="panel">
-  <canvas id="cv" width="800" height="560"></canvas>
+  <canvas id="cv" width="800" height="560" role="img" aria-label="Samurai name certificate"></canvas>
   <div class="row">
-    <input type="text" id="name" placeholder="Enter your name" maxlength="24" autocomplete="off">
+    <label class="sr-only" for="name">Your name</label><input type="text" id="name" placeholder="Enter your name" maxlength="24" autocomplete="off">
     <button id="makeBtn">⚔️ ISSUE</button>
   </div>
   <div class="row">
@@ -43,8 +49,8 @@ footer{font-size:11px;color:#8a7a5c;margin-top:14px;text-align:center}
     <button class="sub2" id="shareBtn">🔗 COPY URL</button>
     <button class="sub2" id="xBtn">SHARE ON X</button>
   </div>
-  <input id="shareUrl" readonly>
-  <div id="msg"></div>
+  <input id="shareUrl" readonly aria-label="Share URL">
+  <div id="msg" aria-live="polite"></div>
 </div>
 <footer>100% client-side · no sign-up · for honor and fun, not official documents</footer>
 <script>

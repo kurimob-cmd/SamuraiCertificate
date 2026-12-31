@@ -7,3 +7,4 @@
 - 登録不要・ブラウザのみ
 
 遊ぶ: https://kurimob-cmd.github.io/SamuraiCertificate/
+- 新しいバージョンが出たら、ページ下部に更新通知が表示されます。「更新する」を押すと最新版に切り替わります。
